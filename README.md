@@ -45,7 +45,8 @@ Thera Bank has experienced a steep decline in active credit card users. Because 
 | `CLIENTNUM` | Unique Identifier | Dropped prior to modeling |
 
 ### Notable Feature Relationships
-$$\left(\frac{\text{Avg\_Open\_To\_Buy}}{\text{Credit\_Limit}}\right) + \text{Avg\_Utilization\_Ratio} = 1$$
+
+$$\frac{\mathrm{Avg\_Open\_To\_Buy}}{\mathrm{Credit\_Limit}} + \mathrm{Avg\_Utilization\_Ratio} = 1$$
 
 ---
 
