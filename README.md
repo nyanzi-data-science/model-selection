@@ -50,18 +50,19 @@ $$\frac{\text{Avg Open To Buy}}{\text{Credit Limit}} + \text{Avg Utilization Rat
 
 ---
 
-## Project Architecture
+## Project Workflow
 
 ```mermaid
 flowchart LR
     A[Raw Data\n10,127 × 21] --> B[EDA & Data\nQuality Audit]
     B --> C[Feature Selection\n& Engineering]
-    C --> D[Pipeline & ColumnTransformer\nImputation · Scaling · OHE]
-    D --> E[Resampling\nSMOTE / RandomUnderSampler]
-    E --> F[Model Comparison\nStratifiedKFold CV]
-    F --> G[Hyperparameter Tuning\nRandomizedSearchCV]
-    G --> H[Final Evaluation\nRecall · F1 · ROC-AUC]
+    C --> D[Resampling\nSMOTE / RandomUnderSampler]
+    D --> E[Model Comparison\nStratifiedKFold CV]
+    E --> F[Hyperparameter Tuning\nRandomizedSearchCV]
+    F --> G[Final Evaluation\nRecall · F1 · Precision · Accuracy]
+    G --> H[Pipeline & ColumnTransformer\nImputation · Scaling · OHE]
 ```
+
 
 ---
 
@@ -90,7 +91,6 @@ Evaluated a diverse suite of linear, tree-based, bagging, and boosting classifie
 **Evaluation Metrics Tracked:**
 * **Recall** *(primary focus to minimize missed churners / False Negatives)*
 * **Precision & F1-Score**
-* **ROC-AUC Score**
 * **Confusion Matrix** (`ConfusionMatrixDisplay`)
 * **Accuracy** *(reference only)*
 
